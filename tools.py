@@ -25,6 +25,9 @@ def _load_data():
 def _load_lot(day):
 
     path_location = Path(f"data/batches/{day}.csv")
+    # Sinon, on cherche parmi les lots simulés par simulate.py.
+    if not path_location.exists():
+        path_location = Path(f"data/simulation/batches/{day}.csv")
     lot_exist = path_location.exists()
 
     #évite les bugs si une le jour est endehors de la plage (01 à 08)

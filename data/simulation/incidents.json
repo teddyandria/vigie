@@ -1,0 +1,143 @@
+{
+    "sim_01": {
+        "cause": "bug_unite",
+        "variables": [
+            "credit_amount"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_02": {
+        "cause": "bug_unite",
+        "variables": [
+            "credit_amount"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_03": {
+        "cause": "bug_unite",
+        "variables": [
+            "duration"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_04": {
+        "cause": "bug_unite",
+        "variables": [
+            "residence_since"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_05": {
+        "cause": "donnees_manquantes",
+        "variables": [
+            "age"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_06": {
+        "cause": "donnees_manquantes",
+        "variables": [
+            "checking_status"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_07": {
+        "cause": "donnees_manquantes",
+        "variables": [
+            "credit_amount"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_08": {
+        "cause": "donnees_manquantes",
+        "variables": [
+            "own_telephone"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_09": {
+        "cause": "modalite_inconnue",
+        "variables": [
+            "job"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_10": {
+        "cause": "modalite_inconnue",
+        "variables": [
+            "purpose"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_11": {
+        "cause": "modalite_inconnue",
+        "variables": [
+            "checking_status"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_12": {
+        "cause": "modalite_inconnue",
+        "variables": [
+            "housing"
+        ],
+        "action": "corriger_pipeline"
+    },
+    "sim_13": {
+        "cause": "derive_population",
+        "variables": [
+            "checking_status"
+        ],
+        "action": "reentrainer_model"
+    },
+    "sim_14": {
+        "cause": "derive_population",
+        "variables": [
+            "duration"
+        ],
+        "action": "reentrainer_model"
+    },
+    "sim_15": {
+        "cause": "derive_population",
+        "variables": [
+            "credit_history"
+        ],
+        "action": "reentrainer_model"
+    },
+    "sim_16": {
+        "cause": "derive_population",
+        "variables": [
+            "savings_status",
+            "credit_amount"
+        ],
+        "action": "reentrainer_model"
+    },
+    "sim_17": {
+        "cause": "fausse_alerte",
+        "variables": [
+            "own_telephone"
+        ],
+        "action": "ignorer"
+    },
+    "sim_18": {
+        "cause": "fausse_alerte",
+        "variables": [
+            "housing"
+        ],
+        "action": "ignorer"
+    },
+    "sim_19": {
+        "cause": "fausse_alerte",
+        "variables": [
+            "residence_since"
+        ],
+        "action": "ignorer"
+    },
+    "sim_20": {
+        "cause": "fausse_alerte",
+        "variables": [
+            "property_magnitude"
+        ],
+        "action": "ignorer"
+    }
+}

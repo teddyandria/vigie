@@ -1,0 +1,609 @@
+{
+    "session": "simulation-20261221-165153",
+    "scores": {
+        "nb_enquetes": 20,
+        "cause_ok": 20,
+        "variables_ok": 20,
+        "action_ok": 20,
+        "tout_ok": 20,
+        "erreurs": 0,
+        "cout_total_usd": 2.312,
+        "duree_moyenne_s": 12.6
+    },
+    "enquetes": [
+        {
+            "jour": "sim_01",
+            "cause_attendue": "bug_unite",
+            "cause_obtenue": "bug_unite",
+            "cause_ok": true,
+            "variables_attendues": [
+                "credit_amount"
+            ],
+            "variables_obtenues": [
+                "credit_amount"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi : credit_amount a un PSI de 8.283, supérieur à 0,25 ; autres variables sous 0,25.",
+                "missing_data_rate : aucun taux de valeurs manquantes dans le lot, taux = {}.",
+                "never_seen_modality : aucune modalité inconnue dans le lot, modalites_inconnues = {}.",
+                "compare_mean_median sur credit_amount : moyenne référence 3212.505 vs lot 3588144.0, rapport moyenne 1116.93 ; médiane référence 2325.5 vs lot 2450500.0, rapport médiane 1053.752, proche de 1000 sur moyenne et médiane."
+            ],
+            "duree_s": 16.4,
+            "appels_outils": 5,
+            "tokens_entree": 22452,
+            "tokens_sortie": 459,
+            "cout_usd": 0.126,
+            "scenario": "credit_amount × 1000",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_02",
+            "cause_attendue": "bug_unite",
+            "cause_obtenue": "bug_unite",
+            "cause_ok": true,
+            "variables_attendues": [
+                "credit_amount"
+            ],
+            "variables_obtenues": [
+                "credit_amount"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_02) : credit_amount a un PSI de 8.283, seule variable au-dessus de 0.25.",
+                "missing_data_rate(sim_02) : aucun taux de valeurs manquantes retourné (taux = {}).",
+                "never_seen_modality(sim_02) : aucune modalité inconnue retournée (modalites_inconnues = {}).",
+                "compare_mean_median(sim_02, credit_amount) : rapport lot / référence proche de 0.01 sur la moyenne (0.011) et sur la médiane (0.01), signature d'un bug_unite."
+            ],
+            "duree_s": 13.0,
+            "appels_outils": 5,
+            "tokens_entree": 22446,
+            "tokens_sortie": 423,
+            "cout_usd": 0.1249,
+            "scenario": "credit_amount ÷ 100",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_03",
+            "cause_attendue": "bug_unite",
+            "cause_obtenue": "bug_unite",
+            "cause_ok": true,
+            "variables_attendues": [
+                "duration"
+            ],
+            "variables_obtenues": [
+                "duration"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_03) : duration a un PSI de 8.962, supérieur à 0,25 ; c'est la variable à expliquer.",
+                "missing_data_rate(sim_03) : taux = {}, aucun taux de valeurs manquantes détecté dans le lot.",
+                "never_seen_modality(sim_03) : modalites_inconnues = {}, aucune modalité inconnue détectée.",
+                "compare_mean_median(sim_03, duration) : moyenne référence 20.683 vs lot 217.4, rapport 10.511 ; médiane référence 18.0 vs lot 180.0, rapport 10.0, proche d'une puissance de 10 sur la moyenne et la médiane."
+            ],
+            "duree_s": 14.1,
+            "appels_outils": 5,
+            "tokens_entree": 22436,
+            "tokens_sortie": 501,
+            "cout_usd": 0.1272,
+            "scenario": "duration × 10",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_04",
+            "cause_attendue": "bug_unite",
+            "cause_obtenue": "bug_unite",
+            "cause_ok": true,
+            "variables_attendues": [
+                "residence_since"
+            ],
+            "variables_obtenues": [
+                "residence_since"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_04) : residence_since a un PSI de 17.147, supérieur à 0,25.",
+                "missing_data_rate(sim_04) : aucun taux de valeurs manquantes dans le lot, taux = {}.",
+                "never_seen_modality(sim_04) : aucune modalité inconnue dans le lot, modalites_inconnues = {}.",
+                "compare_mean_median(sim_04, residence_since) : rapport lot/référence de la moyenne = 9.533 et rapport lot/référence de la médiane = 10.0, proche d’une puissance de 10."
+            ],
+            "duree_s": 13.3,
+            "appels_outils": 5,
+            "tokens_entree": 22446,
+            "tokens_sortie": 478,
+            "cout_usd": 0.1266,
+            "scenario": "PIÈGE : residence_since × 10",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_05",
+            "cause_attendue": "donnees_manquantes",
+            "cause_obtenue": "donnees_manquantes",
+            "cause_ok": true,
+            "variables_attendues": [
+                "age"
+            ],
+            "variables_obtenues": [
+                "age"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_05) : age a un PSI de 2.042, supérieur à 0.25 ; aucune autre variable ne dépasse 0.25.",
+                "missing_data_rate(sim_05) : age a un taux de valeurs manquantes de 0.248 dans le lot, contre 0.0 en référence."
+            ],
+            "duree_s": 13.2,
+            "appels_outils": 3,
+            "tokens_entree": 13994,
+            "tokens_sortie": 482,
+            "cout_usd": 0.0844,
+            "scenario": "25 % de age vide",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_06",
+            "cause_attendue": "donnees_manquantes",
+            "cause_obtenue": "donnees_manquantes",
+            "cause_ok": true,
+            "variables_attendues": [
+                "checking_status"
+            ],
+            "variables_obtenues": [
+                "checking_status"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_06) : checking_status a un PSI de 4.61, supérieur à 0.25, c'est la variable alertée à expliquer.",
+                "missing_data_rate(sim_06) : checking_status a un taux de valeurs manquantes de 0.5 dans le lot contre 0.0 en référence."
+            ],
+            "duree_s": 7.6,
+            "appels_outils": 3,
+            "tokens_entree": 13999,
+            "tokens_sortie": 307,
+            "cout_usd": 0.0792,
+            "scenario": "50 % de checking_status vide",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_07",
+            "cause_attendue": "donnees_manquantes",
+            "cause_obtenue": "donnees_manquantes",
+            "cause_ok": true,
+            "variables_attendues": [
+                "credit_amount"
+            ],
+            "variables_obtenues": [
+                "credit_amount"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_07) : credit_amount a un PSI de 1.171, seule variable au-dessus de 0.25 dans le lot.",
+                "missing_data_rate(sim_07) : credit_amount a un taux de valeurs manquantes de 0.152 dans le lot contre 0.0 en référence."
+            ],
+            "duree_s": 9.9,
+            "appels_outils": 3,
+            "tokens_entree": 13999,
+            "tokens_sortie": 477,
+            "cout_usd": 0.0843,
+            "scenario": "15 % de credit_amount vide",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_08",
+            "cause_attendue": "donnees_manquantes",
+            "cause_obtenue": "donnees_manquantes",
+            "cause_ok": true,
+            "variables_attendues": [
+                "own_telephone"
+            ],
+            "variables_obtenues": [
+                "own_telephone"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_08) : own_telephone a un PSI de 5.812, seul PSI supérieur à 0.25 dans le lot.",
+                "missing_data_rate(sim_08) : own_telephone a un taux de valeurs manquantes de 0.6 dans le lot contre 0.0 en référence."
+            ],
+            "duree_s": 8.8,
+            "appels_outils": 3,
+            "tokens_entree": 14004,
+            "tokens_sortie": 368,
+            "cout_usd": 0.0811,
+            "scenario": "PIÈGE : 60 % de own_telephone vide",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_09",
+            "cause_attendue": "modalite_inconnue",
+            "cause_obtenue": "modalite_inconnue",
+            "cause_ok": true,
+            "variables_attendues": [
+                "job"
+            ],
+            "variables_obtenues": [
+                "job"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_09) : job a un PSI de 3.462, au-dessus de 0,25 ; c'est la seule variable à expliquer.",
+                "missing_data_rate(sim_09) : taux = {}, aucun manquant dans le lot.",
+                "never_seen_modality(sim_09) : job contient la valeur jamais vue \"skiled\" sur 94 lignes, soit 0.376 du lot."
+            ],
+            "duree_s": 8.4,
+            "appels_outils": 4,
+            "tokens_entree": 18171,
+            "tokens_sortie": 257,
+            "cout_usd": 0.0986,
+            "scenario": "faute de frappe 'skiled' sur 60 % des job 'skilled'",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_10",
+            "cause_attendue": "modalite_inconnue",
+            "cause_obtenue": "modalite_inconnue",
+            "cause_ok": true,
+            "variables_attendues": [
+                "purpose"
+            ],
+            "variables_obtenues": [
+                "purpose"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_10) : purpose a un PSI de 5.008, seule variable au-dessus de 0,25.",
+                "missing_data_rate(sim_10) : aucun taux de valeurs manquantes dans le lot (taux = {}).",
+                "never_seen_modality(sim_10) : purpose contient une modalité jamais vue, radio_tv, présente sur 85 lignes, soit 0.34 du lot."
+            ],
+            "duree_s": 10.8,
+            "appels_outils": 4,
+            "tokens_entree": 18171,
+            "tokens_sortie": 392,
+            "cout_usd": 0.1026,
+            "scenario": "encodage 'radio_tv' au lieu de 'radio/tv' dans purpose",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_11",
+            "cause_attendue": "modalite_inconnue",
+            "cause_obtenue": "modalite_inconnue",
+            "cause_ok": true,
+            "variables_attendues": [
+                "checking_status"
+            ],
+            "variables_obtenues": [
+                "checking_status"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_11) : checking_status a un PSI de 1.569, supérieur à 0.25 ; c'est la seule variable à expliquer au-dessus du seuil.",
+                "missing_data_rate(sim_11) : taux = {}, aucun taux de valeurs manquantes dans le lot.",
+                "never_seen_modality(sim_11) : checking_status contient la modalité jamais vue crypto sur 50 lignes, soit 0.2 du lot."
+            ],
+            "duree_s": 11.0,
+            "appels_outils": 4,
+            "tokens_entree": 18176,
+            "tokens_sortie": 349,
+            "cout_usd": 0.1013,
+            "scenario": "valeur 'crypto' sur 20 % de checking_status",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_12",
+            "cause_attendue": "modalite_inconnue",
+            "cause_obtenue": "modalite_inconnue",
+            "cause_ok": true,
+            "variables_attendues": [
+                "housing"
+            ],
+            "variables_obtenues": [
+                "housing"
+            ],
+            "variables_ok": true,
+            "action_attendue": "corriger_pipeline",
+            "action_obtenue": "corriger_pipeline",
+            "action_ok": true,
+            "gravite": "critique",
+            "preuves": [
+                "compute_psi(sim_12) : housing a un PSI de 12.753, supérieur à 0,25.",
+                "missing_data_rate(sim_12) : taux = {}, aucune valeur manquante détectée dans le lot.",
+                "never_seen_modality(sim_12) : housing contient la modalité jamais vue OWN sur 182 lignes, soit 0.728 du lot."
+            ],
+            "duree_s": 9.3,
+            "appels_outils": 4,
+            "tokens_entree": 18170,
+            "tokens_sortie": 342,
+            "cout_usd": 0.1011,
+            "scenario": "PIÈGE : 'OWN' au lieu de 'own' dans housing",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_13",
+            "cause_attendue": "derive_population",
+            "cause_obtenue": "derive_population",
+            "cause_ok": true,
+            "variables_attendues": [
+                "checking_status"
+            ],
+            "variables_obtenues": [
+                "checking_status"
+            ],
+            "variables_ok": true,
+            "action_attendue": "reentrainer_model",
+            "action_obtenue": "reentrainer_model",
+            "action_ok": true,
+            "gravite": "majeure",
+            "preuves": [
+                "compute_psi(sim_13) : checking_status a un PSI de 1.084, seule variable au-dessus de 0.25.",
+                "missing_data_rate(sim_13) : taux = {}, donc aucun manquant détecté dans le lot.",
+                "never_seen_modality(sim_13) : modalites_inconnues = {}, donc aucune modalité inconnue détectée.",
+                "feature_importance(checking_status) : niveau = forte, part = 0.461, rang = 1, importance = 0.1448."
+            ],
+            "duree_s": 12.3,
+            "appels_outils": 5,
+            "tokens_entree": 22399,
+            "tokens_sortie": 371,
+            "cout_usd": 0.1231,
+            "scenario": "70 % des clients passent à checking_status '<0'",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_14",
+            "cause_attendue": "derive_population",
+            "cause_obtenue": "derive_population",
+            "cause_ok": true,
+            "variables_attendues": [
+                "duration"
+            ],
+            "variables_obtenues": [
+                "duration"
+            ],
+            "variables_ok": true,
+            "action_attendue": "reentrainer_model",
+            "action_obtenue": "reentrainer_model",
+            "action_ok": true,
+            "gravite": "majeure",
+            "preuves": [
+                "compute_psi(sim_14) : duration a un PSI de 3.703, seule variable au-dessus de 0,25.",
+                "missing_data_rate(sim_14) : aucun taux de valeurs manquantes renvoyé (taux = {}).",
+                "never_seen_modality(sim_14) : aucune modalité inconnue renvoyée (modalites_inconnues = {}).",
+                "compare_mean_median(sim_14, duration) : rapports lot/référence plausibles, moyenne = 1.572 et médiane = 1.667, pas proches de 10, 100, 1000, 0,1 ou 0,01.",
+                "feature_importance(duration) : niveau moyenne, part = 0.075, rang = 3, importance = 0.0236."
+            ],
+            "duree_s": 15.5,
+            "appels_outils": 6,
+            "tokens_entree": 26799,
+            "tokens_sortie": 463,
+            "cout_usd": 0.1479,
+            "scenario": "duration + 12 mois",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_15",
+            "cause_attendue": "derive_population",
+            "cause_obtenue": "derive_population",
+            "cause_ok": true,
+            "variables_attendues": [
+                "credit_history"
+            ],
+            "variables_obtenues": [
+                "credit_history"
+            ],
+            "variables_ok": true,
+            "action_attendue": "reentrainer_model",
+            "action_obtenue": "reentrainer_model",
+            "action_ok": true,
+            "gravite": "majeure",
+            "preuves": [
+                "compute_psi(sim_15) : credit_history a un PSI de 1.358, seule variable au-dessus de 0.25.",
+                "missing_data_rate(sim_15) : aucun taux de valeurs manquantes dans le lot, taux = {}.",
+                "never_seen_modality(sim_15) : aucune modalité inconnue dans le lot, modalites_inconnues = {}.",
+                "feature_importance(credit_history) : importance = 0.0238, rang = 2, part = 0.076, niveau = moyenne."
+            ],
+            "duree_s": 12.7,
+            "appels_outils": 5,
+            "tokens_entree": 22400,
+            "tokens_sortie": 395,
+            "cout_usd": 0.1239,
+            "scenario": "70 % passent à credit_history 'critical/other existing credit'",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_16",
+            "cause_attendue": "derive_population",
+            "cause_obtenue": "derive_population",
+            "cause_ok": true,
+            "variables_attendues": [
+                "savings_status",
+                "credit_amount"
+            ],
+            "variables_obtenues": [
+                "savings_status",
+                "credit_amount"
+            ],
+            "variables_ok": true,
+            "action_attendue": "reentrainer_model",
+            "action_obtenue": "reentrainer_model",
+            "action_ok": true,
+            "gravite": "majeure",
+            "preuves": [
+                "compute_psi(sim_16) : PSI supérieur à 0,25 pour savings_status = 2.612 et credit_amount = 0.423.",
+                "missing_data_rate(sim_16) : aucun taux de valeurs manquantes renvoyé, taux = {}.",
+                "never_seen_modality(sim_16) : aucune modalité inconnue renvoyée, modalites_inconnues = {}.",
+                "compare_mean_median(sim_16, credit_amount) : rapports lot/référence plausibles, moyenne = 1.654 et médiane = 1.604, pas proches d'une puissance de 10.",
+                "feature_importance(savings_status) : niveau = moyenne, part = 0.049, rang = 5.",
+                "feature_importance(credit_amount) : niveau = moyenne, part = 0.047, rang = 6."
+            ],
+            "duree_s": 19.5,
+            "appels_outils": 7,
+            "tokens_entree": 26972,
+            "tokens_sortie": 573,
+            "cout_usd": 0.152,
+            "scenario": "savings_status '>=1000' pour 70 % et credit_amount × 1,6",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_17",
+            "cause_attendue": "fausse_alerte",
+            "cause_obtenue": "fausse_alerte",
+            "cause_ok": true,
+            "variables_attendues": [
+                "own_telephone"
+            ],
+            "variables_obtenues": [
+                "own_telephone"
+            ],
+            "variables_ok": true,
+            "action_attendue": "ignorer",
+            "action_obtenue": "ignorer",
+            "action_ok": true,
+            "gravite": "mineure",
+            "preuves": [
+                "compute_psi(sim_17) : own_telephone a un PSI de 1.778, seule variable au-dessus de 0.25 ; purpose=0.136 et age=0.101 restent sous le seuil d’alerte.",
+                "missing_data_rate(sim_17) : taux={} ; aucune valeur manquante détectée dans le lot.",
+                "never_seen_modality(sim_17) : modalites_inconnues={} ; aucune modalité inconnue détectée.",
+                "feature_importance(own_telephone) : niveau=faible, importance=-0.0029, rang=18/20, part=0.0."
+            ],
+            "duree_s": 14.8,
+            "appels_outils": 5,
+            "tokens_entree": 22407,
+            "tokens_sortie": 477,
+            "cout_usd": 0.1263,
+            "scenario": "90 % des clients ont un téléphone",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_18",
+            "cause_attendue": "fausse_alerte",
+            "cause_obtenue": "fausse_alerte",
+            "cause_ok": true,
+            "variables_attendues": [
+                "housing"
+            ],
+            "variables_obtenues": [
+                "housing"
+            ],
+            "variables_ok": true,
+            "action_attendue": "ignorer",
+            "action_obtenue": "ignorer",
+            "action_ok": true,
+            "gravite": "mineure",
+            "preuves": [
+                "compute_psi(sim_18) : housing a un PSI de 1.555, seule variable au-dessus de 0.25.",
+                "missing_data_rate(sim_18) : taux = {}, aucune valeur manquante détectée dans le lot.",
+                "never_seen_modality(sim_18) : modalites_inconnues = {}, aucune modalité inconnue détectée pour les variables texte.",
+                "feature_importance(housing) : niveau faible, importance = -0.001, rang = 17/20, part = 0.0."
+            ],
+            "duree_s": 14.3,
+            "appels_outils": 5,
+            "tokens_entree": 22390,
+            "tokens_sortie": 422,
+            "cout_usd": 0.1246,
+            "scenario": "70 % des clients passent locataires",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_19",
+            "cause_attendue": "fausse_alerte",
+            "cause_obtenue": "fausse_alerte",
+            "cause_ok": true,
+            "variables_attendues": [
+                "residence_since"
+            ],
+            "variables_obtenues": [
+                "residence_since"
+            ],
+            "variables_ok": true,
+            "action_attendue": "ignorer",
+            "action_obtenue": "ignorer",
+            "action_ok": true,
+            "gravite": "mineure",
+            "preuves": [
+                "compute_psi(sim_19) : residence_since a un PSI de 2.379, seule variable au-dessus de 0.25.",
+                "missing_data_rate(sim_19) : aucun taux de valeurs manquantes retourné, taux = {}.",
+                "never_seen_modality(sim_19) : aucune modalité inconnue retournée, modalites_inconnues = {}.",
+                "compare_mean_median(sim_19, residence_since) : moyenne référence 2.87 vs lot 1.36, rapport moyenne 0.474 ; médiane référence 3.0 vs lot 1.0, rapport médiane 0.333, pas proche de 10, 100, 1000, 0.1 ou 0.01.",
+                "feature_importance(residence_since) : importance -0.0036, rang 19/20, part 0.0, niveau faible."
+            ],
+            "duree_s": 17.7,
+            "appels_outils": 6,
+            "tokens_entree": 26817,
+            "tokens_sortie": 612,
+            "cout_usd": 0.1524,
+            "scenario": "80 % passent à residence_since 1",
+            "tout_ok": true
+        },
+        {
+            "jour": "sim_20",
+            "cause_attendue": "fausse_alerte",
+            "cause_obtenue": "fausse_alerte",
+            "cause_ok": true,
+            "variables_attendues": [
+                "property_magnitude"
+            ],
+            "variables_obtenues": [
+                "property_magnitude"
+            ],
+            "variables_ok": true,
+            "action_attendue": "ignorer",
+            "action_obtenue": "ignorer",
+            "action_ok": true,
+            "gravite": "mineure",
+            "preuves": [
+                "compute_psi(sim_20) : property_magnitude a un PSI de 1.68, seule variable au-dessus de 0.25 ; purpose est à 0.092, les autres variables sont aussi sous 0.25.",
+                "missing_data_rate(sim_20) : aucun taux de valeurs manquantes retourné (taux = {}).",
+                "never_seen_modality(sim_20) : aucune modalité inconnue retournée (modalites_inconnues = {}).",
+                "feature_importance(property_magnitude) : importance = -0.0037, rang = 20/20, part = 0.0, niveau = faible."
+            ],
+            "duree_s": 10.3,
+            "appels_outils": 5,
+            "tokens_entree": 22407,
+            "tokens_sortie": 398,
+            "cout_usd": 0.124,
+            "scenario": "70 % passent à property_magnitude 'no known property'",
+            "tout_ok": true
+        }
+    ]
+}
