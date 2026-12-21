@@ -1,26 +1,24 @@
-#langchain est un framework qui fournit des outils pour connecter des modèles de langage à des sources de données et des outils externes. Il permet de créer des agents capables d'effectuer des tâches complexes en combinant plusieurs modèles et outils.
+"""L'agent d'astreinte : un LLM, les 6 outils de tools.py et le format imposé de son diagnostic."""
 
-#pydantic est une bibliothèque qui permet de définir des modèles de données avec validation et sérialisation. Elle est utilisée ici pour définir le format de la réponse finale de l'agent.
+from typing import Literal
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
-from tools import TOOLS
 from pydantic import BaseModel, Field
-from typing import Literal
+
+from tools import TOOLS
+
+load_dotenv()  # lit la clé OpenAI et les clés Langfuse dans .env
 
 
-
-load_dotenv()  # charge les variables d'environnement depuis le fichier .env
-
-
+# Le format de la réponse finale. Literal limite chaque champ aux mots-clés du runbook,
+# ce qui permet à eval.py de comparer le diagnostic à la vérité sans ambiguïté.
 class Diagnostic(BaseModel):
     cause: Literal["bug_unite", "donnees_manquantes", "modalite_inconnue", "derive_population", "fausse_alerte"] = Field(..., description="bug_unite : un bug dans l'unité de mesure a provoqué la dérive, donnees_manquantes : des données sont manquantes dans le lot, modalite_inconnue : une modalité inconnue est apparue dans le lot, derive_population : la population a changé et le modèle n'est plus adapté, fausse_alerte : le PSI est supérieur à 0,25, la derive est réelle mais n'a pas d'impact sur le modèle")
     variables: list[str] = Field(..., description="la liste des variables en cause")
     gravite : Literal["mineure", "majeure", "critique"] = Field(..., description="mineure : impact faible sur le modèle, majeure : impact significatif sur le modèle, critique : impact majeur sur le modèle")
     action: Literal["corriger_pipeline", "reentrainer_model", "ignorer"] = Field(..., description="corriger_pipeline : corriger le pipeline de scoring, reentrainer_model : réentraîner le modèle, ignorer : ne rien faire")
     preuves: list[str] = Field(..., description="la liste des preuves qui permettent de trancher, avec les chiffres des outils qui ont été utilisés. Une observation par élément, avec l'outil utilisé et le chiffre obtenu.")
-
-#le system prompt est un texte qui définit le rôle et les instructions de l'agent. Utilisé pour guider le comportement de l'agent et lui fournir un contexte sur la tâche à accomplir.
 
 SYSTEM_PROMPT = """Tu es l'ingénieur d'astreinte d'un modèle de scoring de crédit en production.
 Le moniteur vient de lever une alerte de dérive sur un lot quotidien : au moins une variable a un PSI supérieur à 0,25.
@@ -46,9 +44,5 @@ graph = create_agent(
     model="openai:gpt-5.5",
     tools=TOOLS,
     response_format=Diagnostic,
-    system_prompt=SYSTEM_PROMPT
+    system_prompt=SYSTEM_PROMPT,
 )
-
-if __name__ == "__main__":
-    resultat = graph.invoke({"messages": [{"role": "user", "content": "Alerte sur day_03 : ..."}]})
-    print(resultat["structured_response"])

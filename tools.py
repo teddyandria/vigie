@@ -1,48 +1,46 @@
-#écrire cinqs outils qui prennent un jour, et parfois une variable, et renvoient un petit dictionnaire :
-# • le PSI de chaque variable ;
-# • la moyenne et la médiane d'une variable, référence contre lot ;
-# • le taux de valeurs manquantes par variable ;
-# • les modalités jamais vues dans la référence ;
-# • l'importance d'une variable pour le modèle.
+"""Les 6 outils de l'agent.
 
-#langchain permet de transformer une fonction Python en outil qu'un LLM peut appeler. langchain lit 3 choses : son nom, ses paramètres et leurs types, docstring.
+Chaque outil prend un lot (et parfois une variable) et renvoie un petit dictionnaire.
+@tool transforme la fonction en outil : le LLM lit son nom, ses paramètres et sa docstring
+pour savoir quand l'appeler. Les docstrings sont donc des instructions pour l'agent.
+"""
 
 import json
-from langchain_core.tools import tool
-from psi import psi_lot, construire_bacs
-import pandas as pd
 from functools import lru_cache
 from pathlib import Path
 
+import pandas as pd
+from langchain_core.tools import tool
+
+from psi import construire_bacs, psi_lot
+
+
+# lru_cache garde le résultat en mémoire : chaque fichier n'est lu qu'une fois.
 @lru_cache
 def _load_data():
     reference = pd.read_csv("data/reference.csv")
-    bacs = construire_bacs(reference)
+    return reference, construire_bacs(reference)
 
-    return reference, bacs
 
 @lru_cache
 def _load_lot(day):
-
-    path_location = Path(f"data/batches/{day}.csv")
-    # Sinon, on cherche parmi les lots simulés par simulate.py.
-    if not path_location.exists():
-        path_location = Path(f"data/simulation/batches/{day}.csv")
-    lot_exist = path_location.exists()
-
-    #évite les bugs si une le jour est endehors de la plage (01 à 08)
-    if lot_exist:   
-        lot = pd.read_csv(path_location)
-        return lot
-    
+    """Lit un lot du projet (data/batches) ou un lot simulé (data/simulation/batches). None s'il n'existe pas."""
+    for dossier in ["data/batches", "data/simulation/batches"]:
+        chemin = Path(dossier) / f"{day}.csv"
+        if chemin.exists():
+            return pd.read_csv(chemin)
     return None
 
 
 def _arrondi(valeur) -> float | None:
-    # float Python à 3 décimales ; None pour une valeur absente (colonne vide, NaN)
+    """Arrondit à 3 décimales. None pour une valeur absente (NaN)."""
     if valeur is None or pd.isna(valeur):
         return None
     return round(float(valeur), 3)
+
+
+def _erreur_jour(day):
+    return {"erreur": f"jour inconnu : {day}, format attendu : day_01 à day_08"}
 
 
 @tool
@@ -58,24 +56,16 @@ def compute_psi(day: str) -> dict:
     """
     _, bacs = _load_data()
     lot = _load_lot(day)
-
     if lot is None:
-        return {"erreur": f"jour inconnu : {day}, format attendu : day_01 à day_08"}
-    
+        return _erreur_jour(day)
+
     psi = psi_lot(bacs, lot)
-
-    psi_per_variable = {k: round(v, 3) for k, v in psi.items()}
-
-    result = {
-        "jour" : day,
-        "psi" : psi_per_variable,
+    return {
+        "jour": day,
+        "psi": {variable: round(valeur, 3) for variable, valeur in psi.items()},
     }
 
-    return result
 
-
-#moyenne et médiane, reference contre lot
-#permet de savoir de combien la variable à bougé.
 @tool
 def compare_mean_median(day: str, variable: str) -> dict:
     """Compare la moyenne et la médiane d'une variable entre la référence et le lot du jour. 
@@ -87,31 +77,19 @@ def compare_mean_median(day: str, variable: str) -> dict:
         day: nom du lot, au format "day_03".
         variable: nom d'une variable numérique, par exemple "credit_amount" ou "age". Pour une variable texte, utiliser l'outil : never_seen_modality.
     """
-
-    #charger
     reference, _ = _load_data()
     lot = _load_lot(day)
-
-    #vérification
     if lot is None:
-        return {"erreur": f"jour inconnu : {day}, format attendu : day_01 à day_08"}
-
+        return _erreur_jour(day)
     if variable not in reference.columns:
         return {"erreur": f"variable inconnue : {variable}."}
-
     if not pd.api.types.is_numeric_dtype(reference[variable]):
-        return {"erreur": f"le format de variable n'est pas accepté.Format attendu : numerique."}
-    
-    #calcule
-    var_from_ref = reference[variable]
-    var_from_lot = lot[variable]
-    #renvoyer
+        return {"erreur": "le format de variable n'est pas accepté.Format attendu : numerique."}
 
-    median_ref = var_from_ref.median(numeric_only=True)
-    median_lot = var_from_lot.median(numeric_only=True)
-
-    mean_ref = var_from_ref.mean()
-    mean_lot = var_from_lot.mean()
+    mean_ref = reference[variable].mean()
+    mean_lot = lot[variable].mean()
+    median_ref = reference[variable].median()
+    median_lot = lot[variable].median()
 
     # Pas de rapport si la référence vaut 0 (division impossible).
     rapport_median = median_lot / median_ref if median_ref else None
@@ -119,20 +97,12 @@ def compare_mean_median(day: str, variable: str) -> dict:
 
     return {
         "jour": day,
-        "variable" : variable,
-        "reference" : {
-            "moyenne": _arrondi(mean_ref),
-            "mediane" : _arrondi(median_ref),
-        },
-        "lot": {
-            "moyenne": _arrondi(mean_lot),
-            "mediane" : _arrondi(median_lot),
-        },
-        "rapport": {
-            "moyenne": _arrondi(rapport_mean),
-            "mediane" : _arrondi(rapport_median),
-        }
+        "variable": variable,
+        "reference": {"moyenne": _arrondi(mean_ref), "mediane": _arrondi(median_ref)},
+        "lot": {"moyenne": _arrondi(mean_lot), "mediane": _arrondi(median_lot)},
+        "rapport": {"moyenne": _arrondi(rapport_mean), "mediane": _arrondi(rapport_median)},
     }
+
 
 @tool
 def missing_data_rate(day: str) -> dict:
@@ -147,30 +117,23 @@ def missing_data_rate(day: str) -> dict:
     """
     reference, _ = _load_data()
     lot = _load_lot(day)
-
     if lot is None:
-        return {"erreur": f"jour inconnu : {day}, format attendu : day_01 à day_08"}
+        return _erreur_jour(day)
 
-    # isna() marque chaque case vide par True, mean() fait la moyenne par
-    # colonne : on obtient la part de cases vides de chaque variable.
+    # isna() vaut True pour une case vide : sa moyenne par colonne est la part de cases vides.
     taux_lot = lot.isna().mean()
     taux_ref = reference.isna().mean()
 
-    # On parcourt les variables une par une et on ne garde que celles
-    # qui ont au moins une case vide (taux > 0) dans le lot.
-    taux = {
-        variable: {
-            "lot": round(float(t), 3),
-            "reference": round(float(taux_ref.get(variable, 0.0)), 3),
-        }
-        for variable, t in taux_lot.items()
-        if t > 0
-    }
+    taux = {}
+    for variable, t in taux_lot.items():
+        if t > 0:
+            taux[variable] = {
+                "lot": round(float(t), 3),
+                "reference": round(float(taux_ref.get(variable, 0.0)), 3),
+            }
 
-    return {
-        "jour": day,
-        "taux": taux,
-    }
+    return {"jour": day, "taux": taux}
+
 
 @tool
 def never_seen_modality(day: str) -> dict:
@@ -187,57 +150,38 @@ def never_seen_modality(day: str) -> dict:
     Args:
         day: nom du lot, au format "day_03".
     """
-
-    #charger
     reference, _ = _load_data()
     lot = _load_lot(day)
-
-    #verif
     if lot is None:
-        return {"erreur": f"jour inconnu : {day}, format attendu : day_01 à day_08"}
+        return _erreur_jour(day)
 
-    result = {}
-    for col in reference.columns:
-        # On ne regarde que les colonnes texte : on teste la colonne
-        # elle-même (reference[col]), pas son nom.
-        if not pd.api.types.is_string_dtype(reference[col]):
+    resultat = {}
+    for colonne in reference.columns:
+        if not pd.api.types.is_string_dtype(reference[colonne]):
             continue
 
-        values_ref = reference[col]
-        values_lot = lot[col].dropna()  # une case vide n'est pas une valeur inconnue
-
-        # Le masque : pour chaque ligne du lot, True si la valeur est INCONNUE.
-        masque_inconnues = ~values_lot.isin(values_ref)
-
-        # On applique le masque : il ne reste que les lignes inconnues.
-        inconnues = values_lot[masque_inconnues]
-
-        # Aucune ligne inconnue dans cette colonne : on passe à la suivante.
+        valeurs_lot = lot[colonne].dropna()  # une case vide n'est pas une valeur inconnue
+        inconnues = valeurs_lot[~valeurs_lot.isin(reference[colonne])]
         if inconnues.empty:
             continue
 
-        # value_counts compte chaque valeur inconnue ; on le transforme
-        # en vrai dictionnaire Python, avec des int au lieu de nombres numpy.
-        comptes = {valeur: int(n) for valeur, n in inconnues.value_counts().items()}
-
-        result[col] = {
-            "valeurs": comptes,
+        resultat[colonne] = {
+            "valeurs": {valeur: int(n) for valeur, n in inconnues.value_counts().items()},
             "part_du_lot": round(len(inconnues) / len(lot), 3),
         }
 
-    return {
-        "jour": day,
-        "modalites_inconnues": result,
-    }
+    return {"jour": day, "modalites_inconnues": resultat}
+
 
 @lru_cache
 def _load_importances():
-    #importances calculées par train.py ; None si le fichier n'existe pas encore
-    path_location = Path("data/importances.json")
-    if not path_location.exists():
+    """Importances calculées par train.py. None si le fichier n'existe pas encore."""
+    chemin = Path("data/importances.json")
+    if not chemin.exists():
         return None
-    with open(path_location, encoding="utf-8") as f:
+    with open(chemin, encoding="utf-8") as f:
         return json.load(f)
+
 
 @tool
 def feature_importance(variable: str) -> dict:
@@ -261,10 +205,8 @@ def feature_importance(variable: str) -> dict:
         variable: nom d'une variable du modèle, par exemple "credit_amount".
     """
     importances = _load_importances()
-
     if importances is None:
         return {"erreur": "importances introuvables : lancer d'abord python train.py"}
-
     if variable not in importances:
         return {"erreur": f"variable inconnue : {variable}. Variables disponibles : {list(importances)}"}
 
@@ -272,8 +214,7 @@ def feature_importance(variable: str) -> dict:
     positives = {nom: max(valeur, 0.0) for nom, valeur in importances.items()}
     total = sum(positives.values())
 
-    # importances.json est déjà trié de la plus importante à la moins importante,
-    # donc la position dans la liste donne le rang.
+    # importances.json est trié de la plus importante à la moins importante : la position donne le rang.
     rang = list(importances).index(variable) + 1
     part = positives[variable] / total if total > 0 else 0.0
 
@@ -293,8 +234,9 @@ def feature_importance(variable: str) -> dict:
         "niveau": niveau,
     }
 
+
 @tool
-def get_runbook()-> dict:
+def get_runbook() -> dict:
     """Renvoie la procédure d'astreinte de l'équipe (RUNBOOK.md) pour enquêter sur une alerte de dérive.
 
     À appeler en premier, au début de chaque enquête, avant tout autre outil.
@@ -306,25 +248,10 @@ def get_runbook()-> dict:
     qu'improviser, et reprendre ses mots-clés à l'identique dans la
     conclusion.
     """
-    path_location = Path("RUNBOOK.md")
-    if not path_location.exists():
-        return {"erreur": f"Le fichier : {path_location} n'existe pas."}
-    
-    texte = path_location.read_text(encoding="utf-8")
+    chemin = Path("RUNBOOK.md")
+    if not chemin.exists():
+        return {"erreur": f"Le fichier : {chemin} n'existe pas."}
+    return {"runbook": chemin.read_text(encoding="utf-8")}
 
-    return {"runbook": texte}
-
-
-def main():
-    # print(feature_importance.invoke({"variable": "checking_status"}))
-    # print(feature_importance.invoke({"variable": "num_dependents"}))
-    # print(feature_importance.invoke({"variable": "montant"}))
-    print(missing_data_rate.invoke({"day": "day_06"}))
-    # print(missing_data_rate.invoke({"day": "day_08"}))
-    # print(never_seen_modality.invoke({"day": "day_05"}))
-    # print(never_seen_modality.invoke({"day": "day_01"}))
-
-if __name__ == "__main__":
-    main()
 
 TOOLS = [compute_psi, compare_mean_median, missing_data_rate, never_seen_modality, feature_importance, get_runbook]

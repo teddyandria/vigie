@@ -36,15 +36,13 @@ def mesurer(resultat: dict) -> dict:
             tokens_entree += usage.get("input_tokens", 0)
             tokens_sortie += usage.get("output_tokens", 0)
 
-    cout = None
-    if PRIX_ENTREE_PAR_MILLION is not None and PRIX_SORTIE_PAR_MILLION is not None:
-        cout = (tokens_entree * PRIX_ENTREE_PAR_MILLION + tokens_sortie * PRIX_SORTIE_PAR_MILLION) / 1_000_000
+    cout = (tokens_entree * PRIX_ENTREE_PAR_MILLION + tokens_sortie * PRIX_SORTIE_PAR_MILLION) / 1_000_000
 
     return {
         "appels_outils": appels,
         "tokens_entree": tokens_entree,
         "tokens_sortie": tokens_sortie,
-        "cout_usd": round(cout, 4) if cout is not None else None,
+        "cout_usd": round(cout, 4),
     }
 
 
@@ -105,7 +103,7 @@ def afficher(lignes: list, scores: dict) -> None:
         if "erreur" in l:
             print(f"{l['jour']:<8} ERREUR : {l['erreur'][:60]}")
             continue
-        cout = f"{l['cout_usd']:.4f}$" if l["cout_usd"] is not None else "n/d"
+        cout = f"{l['cout_usd']:.4f}$"
         print(
             f"{l['jour']:<8} {l['cause_obtenue']:<20} {ok(l['cause_ok']):<6} {ok(l['variables_ok']):<6} "
             f"{ok(l['action_ok']):<7} {l['appels_outils']:>6} {l['duree_s']:>6}s {cout:>8}"
